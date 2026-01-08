@@ -1,0 +1,46 @@
+{% extends 'A_Reminder/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <a href="{% url 'home' %}" class="my-3 btn btn-dark btn-sm">Go Back</a>
+        <div class="card shadow-lg">
+            <div class="card-body">
+                <!-- the form for adding a memory -->
+                <form method="POST" enctype="multipart/form-data" action="">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Memory Title</label>
+                        <input required type="text" name="title" class="form-control" placeholder="Memory Title">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Content</label>
+                        <input required type="text" name="content" class="form-control" placeholder="Memory content">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Image</label>
+                        <input required type="file" name="image" class="form-control" placeholder="Memory Image">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Email</label>
+                        <input required type="email" name="email" class="form-control" placeholder="Email">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Reminder date</label>
+                        <input required type="date" name="reminder_date" class="form-control" placeholder="Reminder date"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Reminder time</label>
+                        <input required type="time" name="reminder_time" class="form-control" placeholder="Reminder time"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label font-weight-bold">Reminder</label>
+                        <input required type="text" name="reminder" class="form-control" placeholder="Reminder"/>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block mb-4">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

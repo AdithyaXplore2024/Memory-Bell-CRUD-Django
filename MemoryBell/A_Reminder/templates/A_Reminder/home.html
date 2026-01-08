@@ -1,0 +1,58 @@
+<!-- inheriting from the base file -->
+{% extends 'A_Reminder/base.html' %}
+
+<!-- this will help render the images -->
+{% load static %}
+
+{% block content %}
+
+<ul>
+    {% if user.is_authenticated %}
+        <li><a href="#">Welcome, {{ user.username }}</a></li>
+        <li><a href="{% url 'logout' %}">🚶‍♂️‍➡️</a></li>
+    {% else %}
+        <li><a href="{% url 'login' %}">🚪</a></li>
+        <li><a href="{% url 'signup' %}">🤝</a></li>
+    {% endif %}
+</ul>
+
+<div class="header">
+        <nav>
+            <h4 style="text-align: center;    font-size: 3em;
+    color: darkviolet;
+    text-decoration-thickness: 2px;
+    text-decoration-color: white;
+    text-decoration-style: wavy;
+    text-shadow: 2px 2px 4px lightpink;
+    padding-right: 100px;">MEMORY BELL🔐</h4>
+            <ul><b>
+                <li> <a>🏡</a> </li>
+                <a href="{% url 'add-memory' %}" class="m-2 btn btn-dark btn-sm">➕</a></b>
+            </ul>
+        </nav>
+    </div>
+
+        <!-- Memory here -->
+        <div style="margin-left: 70px" class="col-md-9 mt-3">
+            <div class="row">
+                <!-- using a for loop to loop through all the Memory -->
+                {% for recall in A_Reminder %}
+                <div class="col-md-4">
+                    <div class="card my-2">
+                        <a href="">
+                            <!-- this is the Memory image -->
+                            <img src="{{ recall.image.url }}" class="card-img-top" style="height:275px" />
+                        </a>
+                        <div class="card-body">
+                            <!-- this is the Memory title -->
+                            <h4 class="card-text">{{ recall.title }}</h4>
+                        </div>
+                        <a href="{% url 'memory-detail' recall.id %}" class="m-2 btn btn-dark btn-sm">View Memory</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
